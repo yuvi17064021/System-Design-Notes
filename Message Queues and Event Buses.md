@@ -1,10 +1,10 @@
-The core difference comes down to **push vs. pull delivery** and **what happens to a message after it is read**. 
+# Message Queues & Event Brokers: RabbitMQ vs. Kafka vs. Redis vs. SQS
 
-> If you are building a typical application and want to avoid unnecessary complexity, **start with a managed cloud queue (like AWS SQS) or RabbitMQ**, and only move to Kafka when you actually hit massive data volume or need to replay past events.
+> **Core Takeaway:** The core difference comes down to **push vs. pull delivery** and **what happens to a message after it is read**. For a typical application without unnecessary operational overhead, **start with a managed cloud queue (like AWS SQS) or RabbitMQ**, and only move to Kafka when hitting massive data volume or needing to replay past events.
 
 ---
 
-## Side-by-Side Comparison
+## ⚔️ Side-by-Side Comparison
 
 | Attribute | RabbitMQ | Apache Kafka | Redis | Amazon SQS |
 | :--- | :--- | :--- | :--- | :--- |
@@ -16,20 +16,21 @@ The core difference comes down to **push vs. pull delivery** and **what happens 
 
 ---
 
-## The 3 Key Architectural Differences
+## 1. The 3 Key Architectural Differences
 
-### 1. Message Retention (Delete vs. Replay)
-* **Core distinction:** Traditional brokers like [RabbitMQ](https://rabbitmq.com) and [Amazon SQS](https://amazon.com) act like a to-do list: once a worker finishes a task, the message is deleted forever. Event streams like [Apache Kafka](https://apache.org) act like a security camera recording: messages stay on disk for days, allowing multiple services to read the same data or rewind to replay past events.
-
-### 2. Routing Intelligence (Smart vs. Dumb Broker)
-* **Traffic control:** RabbitMQ uses a "smart broker" that inspects message headers and routes them to specific queues based on complex rules. Kafka uses a "dumb broker" that simply writes bytes to a log as fast as possible, leaving it up to the consumers to track what they have read.
-
-### 3. Storage & Durability (Disk vs. RAM)
-* **Speed vs. safety:** In-memory tools like [Redis](https://redis.io) keep messages in RAM for microsecond speed, meaning a server crash can wipe out unprocessed tasks. Disk-backed brokers like Kafka and RabbitMQ write data to storage drives, trading a tiny bit of latency for strict data safety.
+* **Message Retention (Delete vs. Replay):**
+  * Traditional brokers like **RabbitMQ** and **Amazon SQS** act like a to-do list: once a worker finishes a task, the message is deleted forever.
+  * Event streams like **Apache Kafka** act like a security camera recording: messages stay on disk for days, allowing multiple services to read the same data or rewind to replay past events.
+* **Routing Intelligence (Smart vs. Dumb Broker):**
+  * **RabbitMQ** uses a *"smart broker"* that inspects message headers and routes them to specific queues based on complex rules.
+  * **Kafka** uses a *"dumb broker"* that simply writes bytes to a log as fast as possible, leaving it up to the consumers to track what they have read.
+* **Storage & Durability (Disk vs. RAM):**
+  * In-memory tools like **Redis** keep messages in RAM for microsecond speed, meaning a server crash can wipe out unprocessed tasks.
+  * Disk-backed brokers like **Kafka** and **RabbitMQ** write data to storage drives, trading a tiny bit of latency for strict data safety.
 
 ---
 
-## When to Use What
+## 2. When to Use What
 
 ### Use RabbitMQ for Complex Background Jobs
 * *Best for task workers*
@@ -48,5 +49,5 @@ The core difference comes down to **push vs. pull delivery** and **what happens 
 
 ### Use Cloud Queues (SQS / Pub/Sub) for Zero Maintenance
 * *Best for cloud-native*
-* **Choose it when:** You do not want to spend engineering hours managing servers, patching clusters, or configuring auto-scaling.
+* **Choose it when:** You don't want to spend engineering hours managing servers, patching clusters, or configuring auto-scaling.
 * **Real-world example:** Decoupling serverless functions (like AWS Lambda) or handling sudden traffic spikes in an e-commerce checkout flow.
